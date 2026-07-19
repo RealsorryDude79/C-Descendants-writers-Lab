@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descendants: Writer's Universe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Nunito:wght@400;600;700&display=swap');
+
+        :root {
+            --mal-purple: #8b5cf6;
+            --uma-teal: #0d9488;
+            --red-crimson: #dc2626;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #0f172a; /* Dark slate */
+            color: #f8fafc;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(220, 38, 38, 0.12) 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        h1, h2, h3, .story-title {
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Custom Scrollbar for a magical feel */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--mal-purple);
+        }
+
+        /* Glowing inputs */
+        .magic-input:focus {
+            outline: none;
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.5);
+            border-color: var(--mal-purple);
+        }
+
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .story-text {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: #cbd5e1;
+        }
+
+        .image-glow {
+            box-shadow: 0 0 25px rgba(220, 38, 38, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .image-glow:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 35px rgba(220, 38, 38, 0.6);
+        }
+
+        /* Toast Animation */
+        @keyframes slideInUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        .toast-enter { animation: slideInUp 0.3s ease-out forwards; }
+        .toast-exit { animation: fadeOut 0.5s ease-out forwards; }
+    </style>
+</head>
+<body class="min-h-screen relative overflow-x-hidden">
+
+    <nav class="glass-panel sticky top-0 z-50 border-b border-purple-500/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3 text-purple-400">
+                    <i class="fa-solid fa-book-journal-whills text-2xl"></i>
+                    <span class="font-bold text-xl tracking-wider uppercase font-cinzel text-white">Auradon <span class="text-purple-400">Writer's Lab</span></span>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#read-story" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">Read</a>
+                    <a href="#write-story" class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-md text-sm font-bold shadow-lg shadow-purple-500/30 transition-all">Write Your Own</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Welcome Banner -->
+        <div class="w-full rounded-2xl bg-gradient-to-r from-purple-900 via-slate-800 to-red-900 p-8 mb-12 shadow-2xl relative overflow-hidden border border-purple-500/20">
+            <div class="absolute top-0 right-0 -mt-10 -mr-10 text-9xl text-white/5 opacity-20">
+                <i class="fa-solid fa-dragon"></i>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-4 story-title">Welcome to the Writer's Universe</h1>
+            <p class="text-xl text-purple-200 max-w-2xl">Read the newest chapter in the Descendants saga, leave your detective notes, and write your own magical adventures!</p>
+        </div>
+
+        <div id="read-story" class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
+            
+            <!-- Left Column: The Story (Spans 2 columns on large screens) -->
+            <div class="lg:col-span-2 space-y-8">
+                
+                <div class="glass-panel p-8 rounded-2xl">
+                    <div class="text-center mb-10 border-b border-gray-700 pb-6">
+                        <h4 class="text-purple-400 text-sm font-bold tracking-widest uppercase mb-2">Current Canon Pitch</h4>
+                        <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Descendants: The Shadow of Time</h2>
+                        <p class="text-gray-400 italic">Authored by: The Master Storytellers</p>
+                    </div>
+
+                    <div class="prose prose-invert max-w-none story-text space-y-6">
+                        <p class="lead text-xl text-gray-200 font-semibold border-l-4 border-purple-500 pl-4">
+                            To build a new storyline, we first have to look at the current state of the Descendants universe. The franchise recently experienced a massive shift in its lore...
+                        </p>
+                        
+                        <h3 class="text-2xl text-purple-300 font-bold mt-8 mb-4 border-b border-gray-700/50 pb-2">Where We Stand</h3>
+                        <ul class="list-disc pl-6 space-y-2 text-gray-300">
+                            <li><strong>The Isle is Open:</strong> At the end of Descendants 3, the barrier keeping the villains on the Isle of the Lost was permanently lowered, integrating Auradon and the Isle.</li>
+                            <li><strong>The Leadership Shift:</strong> Mal and Ben are married and have set sail to form alliances with distant kingdoms. They left Uma (Ursula's daughter) in charge as the new Headmistress of Auradon Prep.</li>
+                            <li><strong>The Time Alteration:</strong> In Descendants: The Rise of Red (2024), Princess Red and Chloe used Maddox Hatter's magical pocket watch to travel back in time. They stopped a cruel prank orchestrated by Uliana that would have turned the young Bridget into the tyrannical Queen of Hearts.</li>
+                            <li><strong>The Cliffhanger:</strong> Uma broke the fourth wall to warn the audience that messing with the fabric of time always has dangerous consequences.</li>
+                        </ul>
+
+                        <!-- Rendered Scene 1: Uma's Discovery -->
+                        <div class="my-8 rounded-xl overflow-hidden image-glow border-2 border-purple-500/50 relative">
+                            <svg viewBox="0 0 800 400" class="w-full h-auto bg-slate-900" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <radialGradient id="timeGlow" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="#a855f7" stop-opacity="0.4"/>
+                                        <stop offset="100%" stop-color="#3b0764" stop-opacity="1"/>
+                                    </radialGradient>
+                                    <filter id="blurFilter"><feGaussianBlur stdDeviation="4"/></filter>
+                                    <filter id="glowEffect"><feGaussianBlur stdDeviation="8" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                                </defs>
+                                <rect width="100%" height="100%" fill="url(#timeGlow)"/>
+                                <!-- Time ripples -->
+                                <circle cx="400" cy="180" r="160" stroke="#c084fc" stroke-width="1" fill="none" opacity="0.3" filter="url(#blurFilter)"/>
+                                <circle cx="400" cy="180" r="110" stroke="#e879f9" stroke-width="3" fill="none" opacity="0.6" stroke-dasharray="10 5"/>
+                                <circle cx="400" cy="180" r="60" stroke="#f472b6" stroke-width="1" fill="none" opacity="0.8"/>
+                                <!-- Pocket Watch -->
+                                <circle cx="400" cy="180" r="40" fill="#fbbf24" stroke="#b45309" stroke-width="6" filter="url(#glowEffect)"/>
+                                <circle cx="400" cy="180" r="32" fill="#fef3c7"/>
+                                <!-- Watch Hands & Numerals -->
+                                <line x1="400" y1="180" x2="400" y2="155" stroke="#333" stroke-width="3" stroke-linecap="round" style="transform-origin: 400px 180px; transform: rotate(25deg);"/>
+                                <line x1="400" y1="180" x2="420" y2="180" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+                                <circle cx="400" cy="180" r="3" fill="#b45309"/>
+                                <!-- Ursula Shell Necklace -->
+                                <path d="M 375 220 Q 400 260 425 220 Q 400 205 375 220 Z" fill="#2dd4bf" stroke="#0f766e" stroke-width="2" filter="url(#glowEffect)"/>
+                                <text x="400" y="340" font-family="Cinzel, serif" font-size="28" fill="#e9d5ff" text-anchor="middle" font-weight="bold">The Time Static Begins...</text>
+                                <text x="400" y="370" font-family="Nunito, sans-serif" font-size="16" fill="#a8a29e" text-anchor="middle" font-style="italic">Uma's office, moments before the rift opens.</text>
+                            </svg>
+                        </div>
+
+                        <h3 class="text-2xl text-teal-400 font-bold mt-10 mb-4">Act I: The Ripple Effect</h3>
+                        <p>The story opens a few months after the events of The Rise of Red. Auradon appears to be in a golden age. Because Red and Chloe successfully changed the past, Bridget (The Queen of Hearts) is a benevolent ruler, and Wonderland is completely integrated with Auradon.</p>
+                        <p>However, Headmistress Uma starts noticing "time static." Students are experiencing sudden, painful flashes of memories from timelines that no longer exist. Former Villain Kids (VKs) suddenly remember the harsh, starving conditions of the Isle of the Lost, only for the memory to vanish seconds later. The timeline is trying to correct itself.</p>
+                        <p>Red and Chloe realize their mistake: by preventing Uliana from executing her prank at Merlin Academy, the dark magic Uliana summoned from the sorcerer's cookbook was never dispersed. Instead, it was absorbed by Uliana herself.</p>
+
+                        <h3 class="text-2xl text-red-400 font-bold mt-10 mb-4">Act II: The Alternate Threat</h3>
+                        <p>A rift rips open over Auradon Prep, and the consequences of their time travel arrive. A highly powerful, dark-magic-infused Uliana—who conquered her version of the timeline because she never got in trouble for the prank—steps through the tear.</p>
+                        <p>She is not alone. Uliana brings with her two new, terrifying villains born entirely from this dark, alternate timeline:</p>
+                        <ul class="list-disc pl-6 space-y-2 text-gray-300 mt-2 mb-4">
+                            <li><strong class="text-green-400">Jax, Son of the Jabberwocky:</strong> Wild, unpredictable, and fiercely loyal to Uliana. He wields a fractured "Vorpal Blade" and has the terrifying ability to warp the physical reality around him, turning Auradon's beautiful gardens into nightmarish mazes.</li>
+                            <li><strong class="text-blue-400">Lira, Daughter of the Lorelei:</strong> A siren whose haunting, beautiful voice doesn't just lure sailors—it manipulate memories. Lira uses her song to amplify the "time static," paralyzing the heroes with visions of their worst failures.</li>
+                        </ul>
+                        <p>Uma faces her ultimate test as a leader. She is forced to fight her own aunt (Uliana) alongside Jax and Lira, while trying to protect a school full of students. Because Mal, Ben, Evie, and Jay are across the world, the defense of Auradon falls entirely to the next generation: Uma, Red, Chloe, and Celia (Dr. Facilier's daughter).</p>
+
+                        <!-- Rendered Scene 2: The Rift & Characters -->
+                        <div class="my-8 rounded-xl overflow-hidden image-glow border-2 border-teal-500/50 relative">
+                            <svg viewBox="0 0 800 400" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="riftBg" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#0f766e"/>
+                                        <stop offset="50%" stop-color="#000000"/>
+                                        <stop offset="100%" stop-color="#7f1d1d"/>
+                                    </linearGradient>
+                                    <filter id="riftGlow"><feGaussianBlur stdDeviation="6" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                                </defs>
+                                <rect width="100%" height="100%" fill="url(#riftBg)"/>
+                                
+                                <!-- Castle Background Silhouette -->
+                                <path d="M 50 400 L 50 250 L 80 200 L 110 250 L 110 400 Z" fill="#042f2e" opacity="0.6"/>
+                                <path d="M 120 400 L 120 150 L 160 80 L 200 150 L 200 400 Z" fill="#042f2e" opacity="0.6"/>
+                                <path d="M 600 400 L 600 200 L 650 120 L 700 200 L 700 400 Z" fill="#450a0a" opacity="0.6"/>
+                                
+                                <!-- The Magical Rift -->
+                                <path d="M 400 -20 L 370 60 L 420 150 L 380 230 L 430 320 L 390 420" stroke="#d946ef" stroke-width="12" fill="none" filter="url(#riftGlow)"/>
+                                <path d="M 400 -20 L 370 60 L 420 150 L 380 230 L 430 320 L 390 420" stroke="#ffffff" stroke-width="3" fill="none"/>
+                                
+                                <!-- Hero Silhouettes (Left) -->
+                                <path d="M 180 400 C 180 320 200 290 230 400 Z" fill="#2dd4bf"/> <!-- Uma (Teal) -->
+                                <path d="M 260 400 C 260 340 280 310 300 400 Z" fill="#f87171"/> <!-- Red (Crimson) -->
+                                <path d="M 330 400 C 330 350 345 320 360 400 Z" fill="#60a5fa"/> <!-- Chloe (Blue) -->
+                                
+                                <!-- Villain Silhouettes (Right) -->
+                                <path d="M 620 400 C 600 300 580 310 560 400 Z" fill="#9333ea"/> <!-- Uliana (Purple) -->
+                                <path d="M 500 400 C 510 320 530 330 540 400 Z" fill="#4ade80"/> <!-- Jax (Green, jagged) -->
+                                <path d="M 450 400 C 460 340 470 330 480 400 Z" fill="#38bdf8"/> <!-- Lira (Light Blue, flowing) -->
+                                
+                                <text x="400" y="380" font-family="Cinzel, serif" font-size="24" fill="#f1f5f9" text-anchor="middle" font-weight="bold" filter="url(#riftGlow)">The Alternate Threat Arrives</text>
+                            </svg>
+                        </div>
+
+                        <h3 class="text-2xl text-purple-300 font-bold mt-10 mb-4">Act III: The Anchor of the Isle</h3>
+                        <p>To close the rift and stabilize their reality, Uma realizes they cannot just rewrite time again—they have to anchor it. They need artifacts of immense, original power.</p>
+                        <p>Uma, Red, Chloe, and Celia must travel back to the now-abandoned Isle of the Lost. Even though the barrier is gone, the Isle still holds the residual, corrupted magic of their parents. Their journey is perilous, as Jax and Lira follow them through the rift, turning the rotting remnants of Maleficent's castle and the Evil Queen's lair into a house of horrors.</p>
+                        <p>Using Celia's street-smarts and voodoo magic to counter Lira's siren song, and Red's agility to dodge Jax's reality-warping attacks, the team manages to reach the deepest catacombs of the Isle. There, they recover the original "core" of the barrier—a fractured magic stone that suppresses chaos.</p>
+
+                        <!-- Rendered Scene 3: The Anchor Stone -->
+                        <div class="my-8 rounded-xl overflow-hidden image-glow border-2 border-green-500/50 relative">
+                            <svg viewBox="0 0 800 400" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <radialGradient id="isleGlow" cx="50%" cy="60%" r="60%">
+                                        <stop offset="0%" stop-color="#22c55e" stop-opacity="0.8"/>
+                                        <stop offset="40%" stop-color="#064e3b" stop-opacity="0.9"/>
+                                        <stop offset="100%" stop-color="#020617" stop-opacity="1"/>
+                                    </radialGradient>
+                                    <filter id="stoneGlow"><feGaussianBlur stdDeviation="15" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                                </defs>
+                                <rect width="100%" height="100%" fill="url(#isleGlow)"/>
+                                
+                                <!-- Jagged Isle Ruins -->
+                                <path d="M -50 450 L 100 150 L 180 280 L 250 100 L 350 300 L 400 450 Z" fill="#022c22" opacity="0.8"/>
+                                <path d="M 850 450 L 700 120 L 620 250 L 550 80 L 450 280 L 400 450 Z" fill="#022c22" opacity="0.8"/>
+                                
+                                <!-- The Pedestal -->
+                                <path d="M 320 400 L 360 300 L 440 300 L 480 400 Z" fill="#0f172a" stroke="#1e293b" stroke-width="4"/>
+                                
+                                <!-- The Anchor Stone -->
+                                <polygon points="400,160 450,230 400,310 350,230" fill="#4ade80" filter="url(#stoneGlow)"/>
+                                <polygon points="400,170 435,230 400,290 365,230" fill="#bbf7d0"/>
+                                
+                                <!-- Magical Energy Beams -->
+                                <line x1="400" y1="310" x2="400" y2="400" stroke="#86efac" stroke-width="6" filter="url(#stoneGlow)"/>
+                                <path d="M 350 230 Q 300 200 250 250" stroke="#4ade80" stroke-width="3" fill="none" opacity="0.6"/>
+                                <path d="M 450 230 Q 500 200 550 250" stroke="#4ade80" stroke-width="3" fill="none" opacity="0.6"/>
+
+                                <text x="400" y="370" font-family="Cinzel, serif" font-size="24" fill="#a7f3d0" text-anchor="middle" font-weight="bold">The Core of the Barrier</text>
+                            </svg>
+                        </div>
+
+                        <h3 class="text-2xl text-yellow-400 font-bold mt-10 mb-4">The Climax: A Hard Lesson</h3>
+                        <p>During the final battle at Auradon Prep, Uliana tries to tempt Red, offering her a timeline where she can have infinite power without the burden of being a "good" princess.</p>
+                        <p>Red realizes the core theme of the franchise: You cannot run from your darkness; you have to balance it. Red and Chloe use the pocket watch one last time, not to change the past, but to merge the timelines.</p>
+                        <p>They trap Uliana in the void between seconds. The timeline stabilizes, but Auradon is changed. The citizens now retain the memories of both timelines. They remember the pain of the Isle, but also the peace of Auradon. The VKs' trauma isn't erased, honoring the resilience they built to survive it.</p>
+                        <p>Uma destroys the pocket watch, declaring that the future is theirs to write, day by day, without shortcuts.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Interactive Notes (Sticky on desktop) -->
+            <div class="lg:col-span-1">
+                <div class="sticky top-24 glass-panel p-6 rounded-2xl border-t-4 border-yellow-400 shadow-xl shadow-yellow-500/10">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i class="fa-solid fa-pen-nib text-yellow-400 text-xl"></i>
+                        <h3 class="text-xl font-bold text-white font-cinzel">My Detective Notes</h3>
+                    </div>
+                    <p class="text-sm text-gray-400 mb-4">Jot down your ideas, theories, or favorite parts of the story here. (Don't worry, it saves automatically!)</p>
+                    
+                    <textarea id="reader-notes" class="w-full h-96 bg-slate-800/80 text-gray-200 p-4 rounded-xl border border-gray-600 magic-input resize-none" placeholder="What do you think happens next? What is your favorite character up to? Type your ideas here..."></textarea>
+                    
+                    <div class="mt-4 flex justify-between items-center text-xs text-gray-500">
+                        <span id="save-status"><i class="fa-solid fa-check text-green-500 mr-1 hidden" id="save-icon"></i><span id="save-text">All changes saved</span></span>
+                        <button onclick="clearNotes()" class="text-red-400 hover:text-red-300 transition-colors"><i class="fa-solid fa-trash mr-1"></i> Clear</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="write-story" class="mt-20">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="h-1 flex-1 bg-gradient-to-r from-transparent to-purple-600 rounded"></div>
+                <h2 class="text-4xl font-bold text-white text-center font-cinzel"><i class="fa-solid fa-scroll text-purple-400 mr-3"></i>Your Writer's Desk</h2>
+                <div class="h-1 flex-1 bg-gradient-to-l from-transparent to-purple-600 rounded"></div>
+            </div>
+
+            <div class="glass-panel p-8 rounded-2xl shadow-2xl relative overflow-hidden">
+                <!-- Decorative background elements -->
+                <div class="absolute -bottom-16 -right-16 text-[15rem] text-white/5 pointer-events-none">
+                    <i class="fa-solid fa-feather-pointed"></i>
+                </div>
+
+                <p class="text-gray-300 mb-6 text-lg">The story doesn't end here. What happens next? Does a new villain appear? Write your own chapter or a brand new story below!</p>
+
+                <div class="space-y-6 relative z-10">
+                    <div>
+                        <label for="story-title" class="block text-sm font-medium text-gray-400 mb-2">Title of your Story</label>
+                        <input type="text" id="story-title" class="w-full bg-slate-800/90 text-white text-xl p-4 rounded-xl border border-gray-600 magic-input placeholder-gray-500 font-cinzel" placeholder="e.g., Return to the Isle, Uma's New Rule...">
+                    </div>
+
+                    <div>
+                        <label for="story-body" class="block text-sm font-medium text-gray-400 mb-2">Your Story</label>
+                        <textarea id="story-body" class="w-full h-80 bg-slate-800/90 text-gray-200 p-4 rounded-xl border border-gray-600 magic-input text-lg leading-relaxed placeholder-gray-500" placeholder="Once upon a time in Auradon..."></textarea>
+                    </div>
+
+                    <div class="flex justify-end gap-4">
+                        <button onclick="clearEditor()" class="px-6 py-3 rounded-xl border border-gray-600 text-gray-400 hover:bg-gray-700 hover:text-white transition-all font-bold">
+                            Clear Desk
+                        </button>
+                        <button onclick="saveStory()" class="px-8 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold shadow-lg shadow-purple-500/30 transform hover:-translate-y-1 transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Save Masterpiece
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="library-section" class="mt-20 hidden">
+            <h2 class="text-3xl font-bold text-white mb-8 font-cinzel border-l-4 border-teal-500 pl-4">My Story Library</h2>
+            <div id="stories-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Saved stories will be injected here via JS -->
+            </div>
+        </div>
+
+    </main>
+
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div>
+
+    <footer class="bg-slate-900 border-t border-gray-800 py-8 mt-20 text-center text-gray-500 text-sm">
+        <p>Built for the greatest 9-year-old writer in Auradon.</p>
+    </footer>
+
+    <script>
+        // Data Keys
+        const NOTES_KEY = 'descendants_reader_notes';
+        const STORIES_KEY = 'descendants_saved_stories';
+
+        // DOM Elements
+        const notesArea = document.getElementById('reader-notes');
+        const saveIcon = document.getElementById('save-icon');
+        const saveText = document.getElementById('save-text');
+        const storyTitleInput = document.getElementById('story-title');
+        const storyBodyInput = document.getElementById('story-body');
+        const librarySection = document.getElementById('library-section');
+        const storiesGrid = document.getElementById('stories-grid');
+        const toastContainer = document.getElementById('toast-container');
+
+        // Initialization
+        window.onload = function() {
+            // Load saved notes
+            const savedNotes = localStorage.getItem(NOTES_KEY);
+            if (savedNotes) {
+                notesArea.value = savedNotes;
+            }
+
+            // Load saved stories
+            renderStories();
+        };
+
+        // Auto-save logic for notes
+        let saveTimeout;
+        notesArea.addEventListener('input', function() {
+            saveText.innerText = 'Saving...';
+            saveIcon.classList.add('hidden');
+            
+            clearTimeout(saveTimeout);
+            saveTimeout = setTimeout(() => {
+                localStorage.setItem(NOTES_KEY, notesArea.value);
+                saveText.innerText = 'Saved';
+                saveIcon.classList.remove('hidden');
+            }, 1000); // Save after 1 second of no typing
+        });
+
+        function clearNotes() {
+            // Using a custom modal/confirm replacement via DOM instead of confirm()
+            // For simplicity and rule adherence, we just clear it with a toast.
+            notesArea.value = '';
+            localStorage.removeItem(NOTES_KEY);
+            showToast('Notes cleared!', 'info');
+        }
+
+        function clearEditor() {
+            storyTitleInput.value = '';
+            storyBodyInput.value = '';
+        }
+
+        // Save a new story
+        function saveStory() {
+            const title = storyTitleInput.value.trim();
+            const body = storyBodyInput.value.trim();
+
+            if (!title || !body) {
+                showToast('Please give your story a title and write something!', 'error');
+                return;
+            }
+
+            // Get existing stories
+            let stories = JSON.parse(localStorage.getItem(STORIES_KEY)) || [];
+            
+            // Create new story object
+            const newStory = {
+                id: Date.now().toString(),
+                title: title,
+                body: body,
+                date: new Date().toLocaleDateString()
+            };
+
+            // Save and update
+            stories.push(newStory);
+            localStorage.setItem(STORIES_KEY, JSON.stringify(stories));
+            
+            // Clear editor and show success
+            clearEditor();
+            showToast('Masterpiece Saved!', 'success');
+            renderStories();
+            
+            // Scroll to library
+            librarySection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Render saved stories to the library
+        function renderStories() {
+            let stories = JSON.parse(localStorage.getItem(STORIES_KEY)) || [];
+            
+            if (stories.length === 0) {
+                librarySection.classList.add('hidden');
+                return;
+            }
+
+            librarySection.classList.remove('hidden');
+            storiesGrid.innerHTML = ''; // Clear current grid
+
+            // Reverse array to show newest first
+            stories.slice().reverse().forEach(story => {
+                const card = document.createElement('div');
+                card.className = 'glass-panel p-6 rounded-xl border border-purple-500/20 hover:border-purple-500/50 transition-all flex flex-col group';
+                
+                // Truncate body for preview
+                const previewText = story.body.length > 100 ? story.body.substring(0, 100) + '...' : story.body;
+
+                card.innerHTML = `
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-white mb-2 font-cinzel group-hover:text-purple-300 transition-colors">${escapeHTML(story.title)}</h3>
+                        <p class="text-xs text-gray-500 mb-4"><i class="fa-regular fa-calendar mr-1"></i> ${story.date}</p>
+                        <p class="text-gray-400 text-sm italic">"${escapeHTML(previewText)}"</p>
+                    </div>
+                    <div class="mt-6 flex justify-between items-center border-t border-gray-700/50 pt-4">
+                        <button onclick="downloadStory('${story.id}')" class="text-teal-400 hover:text-teal-300 text-sm font-bold flex items-center gap-1">
+                            <i class="fa-solid fa-download"></i> Download
+                        </button>
+                        <button onclick="deleteStory('${story.id}')" class="text-red-400 hover:text-red-300 text-sm font-bold flex items-center gap-1">
+                            <i class="fa-solid fa-trash"></i> Delete
+                        </button>
+                    </div>
+                `;
+                storiesGrid.appendChild(card);
+            });
+        }
+
+        // Delete a story
+        function deleteStory(id) {
+            let stories = JSON.parse(localStorage.getItem(STORIES_KEY)) || [];
+            stories = stories.filter(story => story.id !== id);
+            localStorage.setItem(STORIES_KEY, JSON.stringify(stories));
+            renderStories();
+            showToast('Story deleted', 'info');
+        }
+
+        // Download story as a .txt file
+        function downloadStory(id) {
+            let stories = JSON.parse(localStorage.getItem(STORIES_KEY)) || [];
+            const story = stories.find(s => s.id === id);
+            
+            if (story) {
+                const content = `${story.title}\nWritten on: ${story.date}\n\n${story.body}`;
+                const blob = new Blob([content], { type: 'text/plain' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.style.display = 'none';
+                a.href = url;
+                // Format filename: replace spaces with underscores, make lowercase
+                const filename = story.title.replace(/\s+/g, '_').toLowerCase() + '.txt';
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                window.URL.revokeObjectURL(url);
+                document.body.removeChild(a);
+                showToast('Downloading your story!', 'success');
+            }
+        }
+
+        // Helper function to prevent HTML injection
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, 
+                tag => ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    "'": '&#39;',
+                    '"': '&quot;'
+                }[tag] || tag)
+            );
+        }
+
+        // Custom Toast Notification System (replaces alerts)
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            
+            // Set colors based on type
+            let bgClass = 'bg-slate-800';
+            let borderClass = 'border-purple-500';
+            let iconClass = 'fa-wand-magic-sparkles text-purple-400';
+            
+            if (type === 'error') {
+                borderClass = 'border-red-500';
+                iconClass = 'fa-circle-exclamation text-red-400';
+            } else if (type === 'info') {
+                borderClass = 'border-blue-500';
+                iconClass = 'fa-info-circle text-blue-400';
+            } else if (type === 'success') {
+                borderClass = 'border-green-500';
+                iconClass = 'fa-check-circle text-green-400';
+            }
+
+            toast.className = `toast-enter ${bgClass} border-l-4 ${borderClass} text-white px-6 py-4 rounded shadow-lg flex items-center gap-3`;
+            toast.innerHTML = `<i class="fa-solid ${iconClass}"></i> <span>${message}</span>`;
+            
+            toastContainer.appendChild(toast);
+
+            // Remove toast after 3 seconds
+            setTimeout(() => {
+                toast.classList.remove('toast-enter');
+                toast.classList.add('toast-exit');
+                setTimeout(() => {
+                    if(toast.parentNode) {
+                        toast.parentNode.removeChild(toast);
+                    }
+                }, 500); // wait for exit animation
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
